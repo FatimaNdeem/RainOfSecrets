@@ -1,0 +1,341 @@
+/* ===========================
+   RAIN OF SECRETS — rain.css
+=========================== */
+
+:root{
+    --ink:#0c0708;
+    --wine:#7a1220;
+    --wine-bright:#a91b2e;
+    --gold:#c9a227;
+    --gold-bright:#e8c65a;
+    --paper:#f3e9d6;
+    --paper-dim:#cbbfa8;
+    --mauve:#8a4b6b;
+    --mauve-bright:#b9678f;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:'Inter',sans-serif;
+    color:var(--paper);
+    background:
+        radial-gradient(ellipse at 50% -10%, rgba(122,18,32,.35), transparent 55%),
+        var(--ink);
+}
+
+/* ===========================
+   TICKER
+=========================== */
+
+.ticker{
+    position:relative;
+    width:100%;
+    background:var(--gold);
+    color:var(--ink);
+    overflow:hidden;
+    white-space:nowrap;
+    border-bottom:2px solid var(--ink);
+    z-index:30;
+}
+
+.ticker-track{
+    display:inline-block;
+    padding-left:100%;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:15px;
+    letter-spacing:1.5px;
+    line-height:38px;
+    animation:scrollTicker 28s linear infinite;
+}
+
+.ticker-track span{
+    margin-right:48px;
+}
+
+.ticker-track span::before{
+    content:"\2726  ";
+}
+
+@keyframes scrollTicker{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-100%); }
+}
+
+/* ===========================
+   RAIN CANVAS + STARS
+=========================== */
+
+#rainCanvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:1;
+    pointer-events:none;
+}
+
+#stars{
+    position:fixed;
+    inset:0;
+    z-index:0;
+}
+
+.star{
+    position:absolute;
+    border-radius:50%;
+    background:var(--gold-bright);
+    box-shadow:
+        0 0 6px var(--gold-bright),
+        0 0 14px rgba(201,162,39,.5);
+    animation:twinkle linear infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{
+        opacity:.15;
+        transform:scale(.7);
+    }
+    50%{
+        opacity:1;
+        transform:scale(1.3);
+    }
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+header{
+    position:relative;
+    z-index:10;
+    text-align:center;
+    padding:34px 20px 10px;
+}
+
+.stamp{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 16px;
+    border:1.5px solid var(--gold);
+    border-radius:3px;
+    color:var(--gold-bright);
+    font-family:'Bebas Neue',sans-serif;
+    font-size:12px;
+    letter-spacing:3px;
+    transform:rotate(-2deg);
+    margin-bottom:16px;
+}
+
+.stamp::before{
+    content:"\25CF";
+    font-size:7px;
+    color:var(--wine-bright);
+}
+
+header h1{
+    font-family:'Playfair Display',serif;
+    font-weight:800;
+    font-size:clamp(30px, 5vw, 48px);
+    letter-spacing:-.5px;
+}
+
+header h1 em{
+    font-style:italic;
+    font-weight:600;
+    color:var(--gold-bright);
+}
+
+header p{
+    margin-top:10px;
+    color:var(--paper-dim);
+    font-size:15px;
+}
+
+/* ===========================
+   FALLING SECRET DROPS
+=========================== */
+
+#rainWorld{
+    position:fixed;
+    inset:0;
+    z-index:5;
+    overflow:hidden;
+}
+
+.secretDrop{
+    position:absolute;
+    width:26px;
+    height:36px;
+    border-radius:50% 50% 55% 55% / 40% 40% 65% 65%;
+    transform:rotate(45deg);
+    cursor:pointer;
+    transition:.25s;
+}
+
+.secretDrop::after{
+    content:"";
+    position:absolute;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:rgba(255,255,255,.75);
+    left:6px;
+    top:5px;
+}
+
+.secretDrop:hover{
+    transform:rotate(45deg) scale(1.2);
+}
+
+.clear{
+    background:var(--paper);
+    box-shadow:0 0 12px rgba(243,233,214,.4);
+}
+
+.blue{
+    background:var(--wine-bright);
+    box-shadow:0 0 12px rgba(169,27,46,.45);
+}
+
+.purple{
+    background:var(--mauve-bright);
+    box-shadow:0 0 12px rgba(185,103,143,.45);
+}
+
+.gold{
+    background:var(--gold-bright);
+    box-shadow:0 0 12px rgba(232,198,90,.45);
+}
+
+/* ===========================
+   FLOATING BUTTONS
+=========================== */
+
+.floatingButtons{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    z-index:20;
+}
+
+.floatingButtons button{
+    padding:14px 22px;
+    border:none;
+    border-radius:4px;
+    background:var(--wine);
+    color:var(--paper);
+    cursor:pointer;
+    font-size:14px;
+    font-family:'Bebas Neue',sans-serif;
+    letter-spacing:2px;
+    box-shadow:0 0 0 1px var(--gold);
+    transition:.3s;
+}
+
+.floatingButtons button:hover{
+    background:var(--wine-bright);
+    transform:translateY(-4px);
+    box-shadow:0 0 0 1px var(--gold-bright);
+}
+
+/* ===========================
+   POPUP
+=========================== */
+
+#popupOverlay{
+    position:fixed;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,0,0,.6);
+    z-index:100;
+    padding:20px;
+}
+
+#secretCard{
+    position:relative;
+    width:100%;
+    max-width:560px;
+    padding:40px 35px 35px;
+    border-radius:8px;
+    background:var(--ink);
+    border:1.5px solid var(--gold);
+    text-align:center;
+}
+
+.cardStamp{
+    display:inline-flex;
+    padding:5px 14px;
+    border:1.5px solid var(--wine-bright);
+    border-radius:3px;
+    color:var(--wine-bright);
+    font-family:'Bebas Neue',sans-serif;
+    font-size:11px;
+    letter-spacing:3px;
+    transform:rotate(-3deg);
+    margin-bottom:18px;
+}
+
+#secretCard h2{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:22px;
+    margin-bottom:18px;
+    color:var(--gold-bright);
+}
+
+#secretText{
+    font-size:18px;
+    line-height:1.8;
+    color:var(--paper);
+    margin-bottom:25px;
+}
+
+#secretMood{
+    display:inline-block;
+    padding:9px 18px;
+    border-radius:999px;
+    background:rgba(243,233,214,.08);
+    border:1px solid rgba(243,233,214,.25);
+    font-size:14px;
+    color:var(--paper-dim);
+}
+
+#closePopup{
+    position:absolute;
+    top:14px;
+    right:14px;
+    width:36px;
+    height:36px;
+    border:1px solid rgba(243,233,214,.2);
+    border-radius:50%;
+    cursor:pointer;
+    background:transparent;
+    color:var(--paper);
+    font-size:14px;
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:768px){
+    header h1{ font-size:30px; }
+    header p{ font-size:13px; }
+    .floatingButtons{ right:15px; bottom:15px; }
+}

@@ -1,0 +1,279 @@
+/* ===========================
+   RAIN OF SECRETS — style.css
+=========================== */
+
+:root{
+    --ink:#0c0708;
+    --wine:#7a1220;
+    --wine-bright:#a91b2e;
+    --gold:#c9a227;
+    --gold-bright:#e8c65a;
+    --paper:#f3e9d6;
+    --paper-dim:#cbbfa8;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow-x:hidden;
+    font-family:'Inter',sans-serif;
+    color:var(--paper);
+    background:
+        radial-gradient(ellipse at 50% -10%, rgba(122,18,32,.35), transparent 55%),
+        var(--ink);
+}
+
+/* ===========================
+   TICKER
+=========================== */
+
+.ticker{
+    position:relative;
+    width:100%;
+    background:var(--gold);
+    color:var(--ink);
+    overflow:hidden;
+    white-space:nowrap;
+    border-bottom:2px solid var(--ink);
+    z-index:30;
+}
+
+.ticker-track{
+    display:inline-block;
+    padding-left:100%;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:15px;
+    letter-spacing:1.5px;
+    line-height:38px;
+    animation:scrollTicker 28s linear infinite;
+}
+
+.ticker-track span{
+    margin-right:48px;
+}
+
+.ticker-track span::before{
+    content:"✦ ";
+}
+
+@keyframes scrollTicker{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-100%); }
+}
+
+/* ===========================
+   RAIN CANVAS
+=========================== */
+
+#rainCanvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:1;
+    pointer-events:none;
+}
+
+/* ===========================
+   STARS
+=========================== */
+
+#stars{
+    position:fixed;
+    inset:0;
+    z-index:0;
+}
+
+.star{
+    position:absolute;
+    border-radius:50%;
+    background:var(--gold-bright);
+    box-shadow:
+        0 0 6px var(--gold-bright),
+        0 0 14px rgba(201,162,39,.5);
+    animation:twinkle linear infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{
+        opacity:.15;
+        transform:scale(.7);
+    }
+    50%{
+        opacity:1;
+        transform:scale(1.3);
+    }
+}
+
+/* ===========================
+   HERO
+=========================== */
+
+.hero{
+    position:relative;
+    z-index:10;
+    min-height:calc(100vh - 38px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 20px 80px;
+}
+
+.stamp{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 20px;
+    border:1.5px solid var(--gold);
+    border-radius:3px;
+    color:var(--gold-bright);
+    font-family:'Bebas Neue',sans-serif;
+    font-size:13px;
+    letter-spacing:3px;
+    transform:rotate(-3deg);
+    margin-bottom:34px;
+    animation:fadeIn 1s ease both;
+}
+
+.stamp::before{
+    content:"●";
+    font-size:8px;
+    color:var(--wine-bright);
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    font-weight:800;
+    font-size:clamp(48px, 9vw, 104px);
+    line-height:.95;
+    letter-spacing:-1px;
+    animation:fadeUp 1.1s ease both .1s;
+}
+
+h1 em{
+    font-style:italic;
+    font-weight:600;
+    color:var(--gold-bright);
+}
+
+.subtitle{
+    margin-top:26px;
+    max-width:560px;
+    font-size:18px;
+    line-height:1.7;
+    color:var(--paper-dim);
+    animation:fadeUp 1.1s ease both .25s;
+}
+
+.subtitle strong{
+    color:var(--paper);
+    font-weight:600;
+}
+
+.tagline{
+    display:flex;
+    gap:14px;
+    margin-top:34px;
+    flex-wrap:wrap;
+    justify-content:center;
+    animation:fadeUp 1.1s ease both .4s;
+}
+
+.tagline span{
+    padding:9px 18px;
+    border:1px solid rgba(243,233,214,.25);
+    border-radius:999px;
+    font-size:14px;
+    color:var(--paper-dim);
+    background:rgba(243,233,214,.03);
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+#enterBtn{
+    position:relative;
+    margin-top:52px;
+    padding:20px 52px;
+    border:none;
+    border-radius:4px;
+    background:var(--wine);
+    color:var(--paper);
+    font-family:'Bebas Neue',sans-serif;
+    font-size:19px;
+    letter-spacing:4px;
+    cursor:pointer;
+    box-shadow:
+        0 0 0 1px var(--gold),
+        0 12px 30px rgba(122,18,32,.4);
+    transition:.3s;
+    animation:fadeUp 1.1s ease both .55s;
+}
+
+#enterBtn:hover{
+    background:var(--wine-bright);
+    transform:translateY(-4px);
+    box-shadow:
+        0 0 0 1px var(--gold-bright),
+        0 18px 40px rgba(122,18,32,.55);
+}
+
+#enterBtn::after{
+    content:"→";
+    margin-left:12px;
+}
+
+.sig{
+    margin-top:60px;
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:15px;
+    color:var(--paper-dim);
+    letter-spacing:.5px;
+    animation:fadeUp 1.1s ease both .7s;
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(24px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeIn{
+    from{ opacity:0; }
+    to{ opacity:1; }
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media (max-width:600px){
+    .stamp{
+        font-size:11px;
+        padding:7px 14px;
+    }
+    .subtitle{
+        font-size:16px;
+    }
+}

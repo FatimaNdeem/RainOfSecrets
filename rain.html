@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rain of Secrets</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,700&family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="rain.css">
+
+</head>
+<body>
+
+    <!-- Ticker -->
+    <div class="ticker">
+        <div class="ticker-track">
+            <span>SPOTTED: someone in your lecture hall isn't over their ex</span>
+            <span>BREAKING: the tea is scalding tonight</span>
+            <span>EXCLUSIVE: a friendship is hanging by a thread</span>
+            <span>DEVELOPING: rumor has it, rumor has receipts</span>
+            <span>SPOTTED: someone in your lecture hall isn't over their ex</span>
+            <span>BREAKING: the tea is scalding tonight</span>
+            <span>EXCLUSIVE: a friendship is hanging by a thread</span>
+            <span>DEVELOPING: rumor has it, rumor has receipts</span>
+        </div>
+    </div>
+
+    <!-- Rain Canvas -->
+    <canvas id="rainCanvas"></canvas>
+
+    <!-- Stars -->
+    <div id="stars"></div>
+
+    <!-- Header -->
+    <header>
+
+        <div class="stamp">SPOTTED &middot; LIVE</div>
+
+        <h1>RAIN OF <em>SECRETS</em></h1>
+
+        <p>Tap a drop. Someone's business is about to become yours.</p>
+
+    </header>
+
+    <!-- Falling Secret Drops -->
+    <div id="rainWorld"></div>
+
+    <!-- Floating Buttons -->
+    <div class="floatingButtons">
+
+        <button id="homeBtn">&#8962; Home</button>
+
+        <button id="spillBtn">&#9749; Spill Tea</button>
+
+    </div>
+
+    <!-- Secret Popup -->
+    <div id="popupOverlay">
+
+        <div id="secretCard">
+
+            <button id="closePopup">&#10005;</button>
+
+            <div class="cardStamp">SPOTTED</div>
+
+            <h2>Anonymous Secret</h2>
+
+            <p id="secretText">Secret goes here...</p>
+
+            <div id="secretMood">&#128139; Juicy</div>
+
+        </div>
+
+    </div>
+
+    <script src="rain.js"></script>
+
+</body>
+</html>

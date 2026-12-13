@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Spill the Tea | Rain of Secrets</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,700&family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="spill.css">
+
+</head>
+<body>
+
+    <!-- Ticker -->
+    <div class="ticker">
+        <div class="ticker-track">
+            <span>SPOTTED: someone in your lecture hall isn't over their ex</span>
+            <span>BREAKING: the tea is scalding tonight</span>
+            <span>EXCLUSIVE: a friendship is hanging by a thread</span>
+            <span>DEVELOPING: rumor has it, rumor has receipts</span>
+            <span>SPOTTED: someone in your lecture hall isn't over their ex</span>
+            <span>BREAKING: the tea is scalding tonight</span>
+            <span>EXCLUSIVE: a friendship is hanging by a thread</span>
+            <span>DEVELOPING: rumor has it, rumor has receipts</span>
+        </div>
+    </div>
+
+    <!-- Rain -->
+    <canvas id="rainCanvas"></canvas>
+
+    <!-- Stars -->
+    <div id="stars"></div>
+
+    <!-- Main Card -->
+    <main class="container">
+
+        <div class="stamp">CONFESSION &middot; PENDING</div>
+
+        <h1>SPILL THE <em>TEA</em></h1>
+
+        <p class="subtitle">
+            Nobody knows who you are.<br>
+            Your secret is about to become someone's favorite rumor.
+        </p>
+
+        <!-- Secret Box -->
+        <textarea
+            id="secretInput"
+            maxlength="500"
+            placeholder="Tell us your secret...">
+        </textarea>
+
+        <div class="counter">
+            <span id="count">0</span>/500
+        </div>
+
+        <!-- Mood -->
+        <h2>How does this secret feel?</h2>
+
+        <div class="moods">
+
+            <label class="mood clear">
+                <input type="radio" name="mood" value="clear" checked>
+                <div class="card">
+                    &#129297;
+                    <span>Anonymous</span>
+                </div>
+            </label>
+
+            <label class="mood blue">
+                <input type="radio" name="mood" value="blue">
+                <div class="card">
+                    &#128148;
+                    <span>Devastated</span>
+                </div>
+            </label>
+
+            <label class="mood purple">
+                <input type="radio" name="mood" value="purple">
+                <div class="card">
+                    &#127871;
+                    <span>The Juice</span>
+                </div>
+            </label>
+
+            <label class="mood gold">
+                <input type="radio" name="mood" value="gold">
+                <div class="card">
+                    &#10024;
+                    <span>Thriving</span>
+                </div>
+            </label>
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="buttons">
+
+            <button id="backBtn">&#8592; Back</button>
+
+            <button id="rainBtn">&#127783; LET IT RAIN</button>
+
+        </div>
+
+        <p class="sig">xoxo, anonymous</p>
+
+    </main>
+
+    <script src="spill.js"></script>
+
+</body>
+</html>

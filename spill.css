@@ -1,0 +1,352 @@
+/* ===================================
+   SPILL THE TEA — spill.css
+=================================== */
+
+:root{
+    --ink:#0c0708;
+    --wine:#7a1220;
+    --wine-bright:#a91b2e;
+    --gold:#c9a227;
+    --gold-bright:#e8c65a;
+    --paper:#f3e9d6;
+    --paper-dim:#cbbfa8;
+    --mauve:#8a4b6b;
+    --mauve-bright:#b9678f;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow-x:hidden;
+    font-family:'Inter',sans-serif;
+    color:var(--paper);
+    background:
+        radial-gradient(ellipse at 50% -10%, rgba(122,18,32,.35), transparent 55%),
+        var(--ink);
+}
+
+/* ===========================
+   TICKER
+=========================== */
+
+.ticker{
+    position:relative;
+    width:100%;
+    background:var(--gold);
+    color:var(--ink);
+    overflow:hidden;
+    white-space:nowrap;
+    border-bottom:2px solid var(--ink);
+    z-index:30;
+}
+
+.ticker-track{
+    display:inline-block;
+    padding-left:100%;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:15px;
+    letter-spacing:1.5px;
+    line-height:38px;
+    animation:scrollTicker 28s linear infinite;
+}
+
+.ticker-track span{
+    margin-right:48px;
+}
+
+.ticker-track span::before{
+    content:"\2726  ";
+}
+
+@keyframes scrollTicker{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-100%); }
+}
+
+/* ===========================
+   RAIN + STARS
+=========================== */
+
+#rainCanvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:1;
+}
+
+#stars{
+    position:fixed;
+    inset:0;
+    z-index:0;
+}
+
+.star{
+    position:absolute;
+    border-radius:50%;
+    background:var(--gold-bright);
+    box-shadow:
+        0 0 6px var(--gold-bright),
+        0 0 14px rgba(201,162,39,.5);
+    animation:twinkle linear infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{
+        opacity:.15;
+        transform:scale(.7);
+    }
+    50%{
+        opacity:1;
+        transform:scale(1.3);
+    }
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+.container{
+    position:relative;
+    z-index:10;
+    width:90%;
+    max-width:720px;
+    margin:35px auto;
+    padding:45px;
+    border-radius:8px;
+    background:rgba(243,233,214,.04);
+    border:1.5px solid var(--gold);
+    text-align:center;
+}
+
+.stamp{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 18px;
+    border:1.5px solid var(--wine-bright);
+    border-radius:3px;
+    color:var(--wine-bright);
+    font-family:'Bebas Neue',sans-serif;
+    font-size:12px;
+    letter-spacing:3px;
+    transform:rotate(-2deg);
+    margin-bottom:26px;
+}
+
+/* ===========================
+   TITLE
+=========================== */
+
+h1{
+    font-family:'Playfair Display',serif;
+    font-weight:800;
+    font-size:clamp(36px, 6vw, 56px);
+    letter-spacing:-.5px;
+    margin-bottom:14px;
+}
+
+h1 em{
+    font-style:italic;
+    font-weight:600;
+    color:var(--gold-bright);
+}
+
+.subtitle{
+    color:var(--paper-dim);
+    font-size:17px;
+    margin-bottom:30px;
+    line-height:1.8;
+}
+
+/* ===========================
+   TEXTAREA
+=========================== */
+
+textarea{
+    width:100%;
+    height:200px;
+    padding:20px;
+    resize:none;
+    border:1px solid rgba(243,233,214,.15);
+    outline:none;
+    border-radius:8px;
+    background:rgba(0,0,0,.2);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.8;
+    transition:.3s;
+}
+
+textarea::placeholder{
+    color:var(--paper-dim);
+}
+
+textarea:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 0 1px var(--gold);
+}
+
+.counter{
+    margin-top:10px;
+    text-align:right;
+    color:var(--paper-dim);
+    font-size:13px;
+}
+
+/* ===========================
+   MOODS
+=========================== */
+
+h2{
+    margin-top:35px;
+    margin-bottom:22px;
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:20px;
+    font-weight:600;
+    color:var(--gold-bright);
+}
+
+.moods{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+}
+
+.mood input{
+    display:none;
+}
+
+.card{
+    padding:20px 10px;
+    border-radius:8px;
+    background:rgba(243,233,214,.04);
+    border:1.5px solid rgba(243,233,214,.15);
+    cursor:pointer;
+    transition:.25s;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    font-size:24px;
+}
+
+.card span{
+    font-family:'Bebas Neue',sans-serif;
+    letter-spacing:1px;
+    font-size:13px;
+    color:var(--paper-dim);
+}
+
+.card:hover{
+    transform:translateY(-4px);
+}
+
+.clear input:checked + .card{
+    border-color:var(--paper);
+    box-shadow:0 0 0 1px var(--paper);
+}
+
+.blue input:checked + .card{
+    border-color:var(--wine-bright);
+    box-shadow:0 0 0 1px var(--wine-bright);
+}
+
+.purple input:checked + .card{
+    border-color:var(--mauve-bright);
+    box-shadow:0 0 0 1px var(--mauve-bright);
+}
+
+.gold input:checked + .card{
+    border-color:var(--gold-bright);
+    box-shadow:0 0 0 1px var(--gold-bright);
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.buttons{
+    display:flex;
+    justify-content:space-between;
+    margin-top:40px;
+    gap:14px;
+}
+
+button{
+    padding:16px 32px;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:15px;
+    letter-spacing:2px;
+    transition:.3s;
+}
+
+#backBtn{
+    background:transparent;
+    color:var(--paper);
+    box-shadow:0 0 0 1px rgba(243,233,214,.25);
+}
+
+#backBtn:hover{
+    box-shadow:0 0 0 1px var(--paper);
+    transform:translateY(-3px);
+}
+
+#rainBtn{
+    flex:1;
+    background:var(--wine);
+    color:var(--paper);
+    box-shadow:0 0 0 1px var(--gold);
+}
+
+#rainBtn:hover{
+    background:var(--wine-bright);
+    transform:translateY(-3px);
+    box-shadow:0 0 0 1px var(--gold-bright);
+}
+
+.sig{
+    margin-top:34px;
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:14px;
+    color:var(--paper-dim);
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:600px){
+
+    .container{
+        margin:15px;
+        padding:25px;
+    }
+
+    .moods{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+
+    textarea{
+        height:170px;
+    }
+
+}
